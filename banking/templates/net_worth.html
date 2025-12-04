@@ -1,0 +1,16 @@
+<h2>Net Worth Calculator</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Assets (comma-separated):</label>
+    <input type="text" name="assets" placeholder="10000, 5000, 15000">
+
+    <label>Liabilities (comma-separated):</label>
+    <input type="text" name="liabilities" placeholder="5000, 2000">
+
+    <button type="submit">Calculate Net Worth</button>
+</form>
+
+{% if result %}
+<p><b>Net Worth:</b> ₹{{ result }}</p>
+{% endif %}

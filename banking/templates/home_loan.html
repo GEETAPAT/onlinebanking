@@ -1,0 +1,22 @@
+<h2>Home Loan Eligibility Estimator</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Monthly Income:</label>
+    <input type="number" name="monthly_income" required>
+
+    <label>existing emi:</label>
+    <input type="number" name="existing_emi" required>
+
+    <label>Interest Rate (%):</label>
+    <input type="number" name="interest_rate" required>
+
+    <label>Tenure (Years):</label>
+    <input type="number" name="tenure_years" required>
+
+    <button type="submit">Check Eligibility</button>
+</form>
+
+{% if result %}
+<p><b>Eligible Loan Amount:</b> ₹{{ result }}</p>
+{% endif %}

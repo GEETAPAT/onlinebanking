@@ -1,0 +1,19 @@
+<h2>Recurring Deposit Calculator</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Monthly Deposit:</label>
+    <input type="number" name="monthly_deposit" required>
+
+    <label>Annual Interest Rate (%):</label>
+    <input type="number" name="annual_rate" required>
+
+    <label>Tenure (Years):</label>
+    <input type="number" name="tenure" required>
+
+    <button type="submit">Calculate RD</button>
+</form>
+
+{% if result %}
+<p><b>RD Maturity Amount:</b> ₹{{ result }}</p>
+{% endif %}

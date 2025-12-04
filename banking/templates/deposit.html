@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposit</title>
+</head>
+<body>
+    <h2>Deposit</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="number" name="amount" placeholder="Amount" required>
+        <button type="submit">Deposit</button>
+    </form>
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</body>
+</html>

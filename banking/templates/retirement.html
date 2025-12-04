@@ -1,0 +1,30 @@
+<h2>Retirement Corpus Estimator</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Current current_age:</label>
+    <input type="number" name="current_age" required>
+
+    <label>retirement age:</label>
+    <input type="number" name="retirement_age" required>
+
+    <label>monthly expense today:</label>
+    <input type="number" name="monthly_expense_today" required>
+
+    <label>inflation rate:</label>
+    <input type="number" name="inflation_rate" required>
+
+
+    <label>post_retirement_return:</label>
+    <input type="number" name="post_retirement_return" required>
+
+    <label>life_expectancy_age:</label>
+    <input type="number" name="life_expectancy_age" required>
+
+    
+    <button type="submit">Estimate Corpus</button>
+</form>
+
+{% if result %}
+<p><b>Estimated Retirement Corpus:</b> ₹{{ result }}</p>
+{% endif %}

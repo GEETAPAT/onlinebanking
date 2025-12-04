@@ -1,0 +1,23 @@
+<h2>Budget Planner</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Monthly Income:</label>
+    <input type="number" name="income" required>
+
+    <label>Monthly Expenses:</label>
+    <input type="number" name="expenses" required>
+
+    <label>Goal:</label>
+    <input type="number" name="savings_goal" required>
+
+    <button type="submit">Plan Budget</button>
+</form>
+
+{% if result %}
+<h3>Budget Recommendation</h3>
+<p>Needs: ₹{{ result.needs }}</p>
+<p>Savings: ₹{{ result.savings }}</p>
+<p>Investments: ₹{{ result.investments }}</p>
+<p>Discretionary: ₹{{ result.discretionary }}</p>
+{% endif %}

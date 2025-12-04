@@ -1,0 +1,19 @@
+<h2>Taxable Income Calculator</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Gross Income:</label>
+    <input type="number" name="gross_income" required>
+
+    <label>Deductions:</label>
+    <input type="number" name="deductions" value="0">
+
+    <label>exemptions:</label>
+    <input type="number" name="exemptions" value="0">
+
+    <button type="submit">Calculate Taxable Income</button>
+</form>
+
+{% if result %}
+<p><b>Taxable Income:</b> ₹{{ result }}</p>
+{% endif %}

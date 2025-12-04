@@ -1,0 +1,19 @@
+<h2>SIP Calculator</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Monthly Investment:</label>
+    <input type="number" name="monthly_investment" step="0.01" required>
+
+    <label>Expected Return Rate (%):</label>
+    <input type="number" name="annual_rate" step="0.01" required>
+
+    <label>Tenure (Years):</label>
+    <input type="number" name="tenure_months" step="0.1" required>
+
+    <button type="submit">Calculate SIP</button>
+</form>
+
+{% if result %}
+<p><b>Maturity Amount:</b> ₹{{ result }}</p>
+{% endif %}

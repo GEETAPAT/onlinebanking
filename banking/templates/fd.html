@@ -1,0 +1,19 @@
+<h2>Fixed Deposit Calculator</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Principal Amount:</label>
+    <input type="number" name="principal" step="0.01" required>
+
+    <label>Annual Interest Rate (%):</label>
+    <input type="number" name="annual_rate" step="0.01" required>
+
+    <label>Tenure (Years):</label>
+    <input type="number" name="tenure_years" step="0.1" required>
+
+    <button type="submit">Calculate FD</button>
+</form>
+
+{% if result %}
+<p><b>FD Maturity Amount:</b> ₹{{ result }}</p>
+{% endif %}

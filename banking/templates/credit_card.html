@@ -1,0 +1,19 @@
+<h2>Credit Card Interest Calculator</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Opening Balance:</label>
+    <input type="number" name="balance" required>
+
+    <label>Annual rate (%):</label>
+    <input type="number" name="annual_rate" required>
+
+    <label>monthly payment:</label>
+    <input type="number" name="monthly_payment" required>
+
+    <button type="submit">Calculate</button>
+</form>
+
+{% if result %}
+<p><b>Final Outstanding Balance:</b> ₹{{ result }}</p>
+{% endif %}
